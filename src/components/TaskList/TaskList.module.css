@@ -1,0 +1,46 @@
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Custom scrollbar */
+.taskList::-webkit-scrollbar {
+  width: 8px;
+}
+
+.taskList::-webkit-scrollbar-track {
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 10px;
+}
+
+.taskList::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.3);
+  border-radius: 10px;
+}
+
+.taskList::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.5);
+}
+
+body.dark .taskList::-webkit-scrollbar-track {
+  background: rgba(168, 192, 255, 0.05);
+}
+
+body.dark .taskList::-webkit-scrollbar-thumb {
+  background: rgba(168, 192, 255, 0.3);
+}
+
+body.dark .taskList::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 192, 255, 0.5);
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+  font-size: 16px;
+}

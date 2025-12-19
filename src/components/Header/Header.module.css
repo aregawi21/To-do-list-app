@@ -1,0 +1,50 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body.dark .title {
+  background: linear-gradient(135deg, #a8c0ff 0%, #c850c0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.themeToggle {
+  background: rgba(102, 126, 234, 0.1);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #667eea;
+}
+
+body.dark .themeToggle {
+  background: rgba(168, 192, 255, 0.1);
+  color: #a8c0ff;
+}
+
+.themeToggle:hover {
+  transform: rotate(180deg) scale(1.1);
+  background: rgba(102, 126, 234, 0.2);
+}
+
+body.dark .themeToggle:hover {
+  background: rgba(168, 192, 255, 0.2);
+}

@@ -1,0 +1,103 @@
+.form {
+  margin-bottom: 25px;
+}
+
+.inputGroup {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 15px;
+  background: rgba(102, 126, 234, 0.05);
+  transition: all 0.3s ease;
+  color: inherit;
+}
+
+body.dark .input {
+  background: rgba(168, 192, 255, 0.05);
+}
+
+.input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+body.dark .input:focus {
+  border-color: #a8c0ff;
+  background: rgba(168, 192, 255, 0.1);
+}
+
+.addButton {
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.addButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.addButton:active {
+  transform: translateY(0);
+}
+
+.options {
+  display: flex;
+  gap: 10px;
+}
+
+.select,
+.dateInput {
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  background: rgba(102, 126, 234, 0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  color: inherit;
+}
+
+body.dark .select,
+body.dark .dateInput {
+  background: rgba(168, 192, 255, 0.05);
+}
+
+.select:focus,
+.dateInput:focus {
+  outline: none;
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+body.dark .select:focus,
+body.dark .dateInput:focus {
+  border-color: #a8c0ff;
+  background: rgba(168, 192, 255, 0.1);
+}
+
+@media (max-width: 640px) {
+  .options {
+    flex-direction: column;
+  }
+  
+  .select,
+  .dateInput {
+    width: 100%;
+  }
+}

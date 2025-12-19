@@ -1,0 +1,228 @@
+.taskItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  animation: slideIn 0.3s ease-out;
+  border: 2px solid transparent;
+}
+
+body.dark .taskItem {
+  background: rgba(45, 45, 65, 0.8);
+}
+
+.taskItem:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: rgba(102, 126, 234, 0.2);
+}
+
+body.dark .taskItem:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-color: rgba(168, 192, 255, 0.2);
+}
+
+.taskItem.dragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+}
+
+.taskItem.completed {
+  opacity: 0.6;
+}
+
+.dragHandle {
+  cursor: grab;
+  color: #999;
+  display: flex;
+  align-items: center;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #667eea;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  color: white;
+}
+
+.checkbox:hover {
+  background: rgba(102, 126, 234, 0.1);
+  transform: scale(1.1);
+}
+
+.taskItem.completed .checkbox {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.text {
+  display: block;
+  font-size: 15px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  transition: all 0.3s ease;
+}
+
+.taskItem.completed .text {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.category {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: rgba(102, 126, 234, 0.15);
+  border-radius: 6px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+body.dark .category {
+  background: rgba(168, 192, 255, 0.15);
+  color: #a8c0ff;
+}
+
+.dueDate {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: rgba(52, 211, 153, 0.15);
+  border-radius: 6px;
+  font-weight: 600;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dueDate.overdue {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.editInput {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  font-size: 15px;
+  background: rgba(102, 126, 234, 0.05);
+  color: inherit;
+}
+
+.editInput:focus {
+  outline: none;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.taskItem:hover .actions {
+  opacity: 1;
+}
+
+.actionButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: #667eea;
+}
+
+body.dark .actionButton {
+  color: #a8c0ff;
+}
+
+.actionButton:hover {
+  background: rgba(102, 126, 234, 0.1);
+  transform: scale(1.1);
+}
+
+body.dark .actionButton:hover {
+  background: rgba(168, 192, 255, 0.1);
+}
+
+.actionButton.delete {
+  color: #ef4444;
+}
+
+.actionButton.delete:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.actionButton.save {
+  color: #10b981;
+}
+
+.actionButton.save:hover {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.actionButton.cancel {
+  color: #f59e0b;
+}
+
+.actionButton.cancel:hover {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .taskItem {
+    padding: 12px;
+  }
+  
+  .actions {
+    opacity: 1;
+  }
+  
+  .dragHandle {
+    display: none;
+  }
+}
